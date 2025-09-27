@@ -1,4 +1,37 @@
-import React, { createContext, useEffect, useState, ReactNode } from "react";user: User | null;loading: boolean;login: (email: string, password: string) => Promise<void>;register: (payload: { email: string; password: string; name?: string }) => Promise<void>;logout: () => void;};
+import React, { createContext, useEffect, useState, ReactNode } from "react";
+
+// Define User type
+interface User {
+  id: string;
+  email: string;
+  name?: string;
+  role?: string;
+}
+
+// Define AuthContextType
+interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+  login: (email: string, password: string) => Promise<void>;
+  register: (payload: { email: string; password: string; name?: string }) => Promise<void>;
+  logout: () => void;
+}
+
+// Mock API functions - replace with actual API calls
+const apiLogin = async (email: string, password: string) => {
+  // Replace with actual API call
+  return { token: "mock-token", user: { id: "1", email, name: "User" } };
+};
+
+const apiRegister = async (payload: { email: string; password: string; name?: string }) => {
+  // Replace with actual API call
+  return { token: "mock-token", user: { id: "1", email: payload.email, name: payload.name } };
+};
+
+const apiGetProfile = async (token: string) => {
+  // Replace with actual API call
+  return { id: "1", email: "user@example.com", name: "User" };
+};
 
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
